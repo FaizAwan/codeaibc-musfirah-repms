@@ -1,45 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Commander City Real Estate Crest">
-  <defs>
-    <linearGradient id="cc-gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#b8912e"/>
-      <stop offset="50%" stop-color="#d8b454"/>
-      <stop offset="100%" stop-color="#a88122"/>
-    </linearGradient>
-    <linearGradient id="cc-royal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1d4f96"/>
-      <stop offset="100%" stop-color="#0d2852"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Outer Champagne Gold Shield -->
-  <path d="M100 18 L172 42 V106 C172 152 140 186 100 206 C60 186 28 152 28 106 V42 Z"
-        fill="#ffffff" stroke="url(#cc-gold)" stroke-width="5.5" stroke-linejoin="miter"/>
-
-  <!-- Inner Deep Navy Shield Frame -->
-  <path d="M100 28 L162 49 V106 C162 145 135 175 100 194 C65 175 38 145 38 106 V49 Z"
-        fill="#ffffff" stroke="#0b1f3a" stroke-width="5.5" stroke-linejoin="miter"/>
-
-  <!-- Center Spire Tower -->
-  <rect x="98.5" y="4" width="3" height="16" fill="#0b1f3a"/>
-  <polygon points="84,30 100,16 116,30 116,105 84,105" fill="#0b1f3a"/>
-  <polygon points="100,19 112,30 112,100 100,100" fill="#ffffff"/>
-
-  <!-- Mid Flanking Towers -->
-  <polygon points="62,62 76,50 86,58 86,136 62,124" fill="url(#cc-royal)"/>
-  <polygon points="138,62 124,50 114,58 114,136 138,124" fill="#0b1f3a"/>
-  <polygon points="114,58 124,50 124,130 114,136" fill="url(#cc-royal)"/>
-
-  <!-- Outer Flanking Towers -->
-  <polygon points="43,88 56,78 62,84 62,148 43,128" fill="url(#cc-royal)"/>
-  <polygon points="157,88 144,78 138,84 138,148 157,128" fill="url(#cc-royal)"/>
-
-  <!-- Central Geometric CC Crest Block -->
-  <polygon points="72,108 100,90 128,108 128,162 100,181 72,162"
-           fill="#ffffff" stroke="#0b1f3a" stroke-width="4.5" stroke-linejoin="miter"/>
-  <polygon points="77,111 100,96 123,111 123,159 100,175 77,159"
-           fill="#0b1f3a"/>
-
-  <!-- Geometric CC Monogram -->
-  <path d="M97 114 L84 122 V151 L97 159" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M116 126 V122 L103 114 V159 L116 151 V139 H109" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Commander City Real Estate logo">
+  <!-- Sun glow -->
+  <circle cx="60" cy="30" r="13" fill="#F5A623" opacity="0.9"/>
+  <!-- Blue crest arc -->
+  <path d="M10 70 A50 50 0 0 1 110 70" fill="none" stroke="#1E6FD9" stroke-width="9" stroke-linecap="round"/>
+  <!-- Palm trees -->
+  <g>
+    <rect x="34" y="52" width="3.5" height="26" fill="#8B5A2B"/>
+    <path d="M36 52 C26 46 22 40 24 34 C30 40 34 44 36 48 C38 40 46 36 52 38 C46 42 42 46 38 50 Z" fill="#2E9E4F"/>
+    <rect x="82" y="52" width="3.5" height="26" fill="#8B5A2B"/>
+    <path d="M84 52 C94 46 98 40 96 34 C90 40 86 44 84 48 C82 40 74 36 68 38 C74 42 78 46 82 50 Z" fill="#2E9E4F"/>
+  </g>
+  <!-- Left house -->
+  <polygon points="26,84 42,70 58,84" fill="#1E6FD9"/>
+  <rect x="30" y="84" width="24" height="18" fill="#FFFFFF" stroke="#1E6FD9" stroke-width="2"/>
+  <rect x="37" y="90" width="7" height="7" fill="#7FB8F0"/>
+  <!-- Right house -->
+  <polygon points="62,84 78,70 94,84" fill="#1E6FD9"/>
+  <rect x="66" y="84" width="24" height="18" fill="#FFFFFF" stroke="#1E6FD9" stroke-width="2"/>
+  <rect x="73" y="90" width="7" height="7" fill="#7FB8F0"/>
 </svg>
