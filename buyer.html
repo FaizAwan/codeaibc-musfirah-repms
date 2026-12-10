@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Portal | Premium Property Real Estate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/commander-city-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" class="brand-mark" />
+        <span class="brand-wordmark">
+          <span class="brand-title">Premium Property</span>
+          <small>Buyer Workspace</small>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="properties.html" class="btn btn-outline btn-sm">Browse Listings</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="ZBAuth.logout('login.html?role=buyer')">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-role-box">
+        <span class="sidebar-role-badge">Buyer Portal</span>
+        <div id="buyer-user-name" style="font-family:var(--font-heading);font-weight:700;font-size:0.93rem;">Loading...</div>
+        <div id="buyer-user-email" style="font-size:0.78rem;margin-top:2px;"></div>
+      </div>
+      <button class="sidebar-btn active" data-tab="dashboard" onclick="switchBuyerTab('dashboard')">
+        <span>Dashboard</span>
+      </button>
+      <button class="sidebar-btn" data-tab="inquiries" onclick="switchBuyerTab('inquiries')">
+        <span>My Inquiries</span>
+        <span class="sidebar-count" id="cnt-buyer-inquiries">0</span>
+      </button>
+      <button class="sidebar-btn" data-tab="visits" onclick="switchBuyerTab('visits')">
+        <span>My Site Visits</span>
+        <span class="sidebar-count" id="cnt-buyer-visits">0</span>
+      </button>
+    </aside>
+
+    <main class="main-panel">
+      <section id="tab-dashboard" class="tab-view">
+        <div class="panel-header">
+          <div>
+            <h1>Buyer Dashboard</h1>
+            <p>Your inquiries and scheduled site visits in one place.</p>
+          </div>
+          <a href="properties.html" class="btn btn-primary">Browse Properties</a>
+        </div>
+        <div class="stats-grid" id="buyer-stats-grid"></div>
+      </section>
+
+      <section id="tab-inquiries" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>My Inquiries</h1>
+            <p>Questions you have sent to agents and their replies.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>My Message</th>
+                <th>Agent Reply</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="buyer-inquiries-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-visits" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>My Site Visits</h1>
+            <p>Property inspections you have booked.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Date &amp; Time</th>
+                <th>Notes</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="buyer-visits-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/buyer.js"></script>
+</body>
+</html>

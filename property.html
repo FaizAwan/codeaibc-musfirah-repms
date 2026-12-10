@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Details | Premium Property Real Estate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/commander-city-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" class="brand-mark" />
+        <span class="brand-wordmark">
+          <span class="brand-title">Premium Property</span>
+          <small>Real Estate</small>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="report.html">Reports</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions" id="home-nav-actions">
+        <a href="login.html?role=buyer" class="btn btn-outline">Buyer Login</a>
+        <a href="login.html?role=owner" class="btn btn-outline">Owner Login</a>
+        <a href="login.html?role=agent" class="btn btn-primary">Agent Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div style="font-size:0.86rem;color:var(--text-muted);">
+          <a href="index.html">Home</a> &rsaquo;
+          <a href="properties.html">Properties</a> &rsaquo;
+          <span id="detail-breadcrumb">Property Details</span>
+        </div>
+        <a href="properties.html" class="btn btn-outline btn-sm">&larr; Back to Directory</a>
+      </div>
+
+      <div id="property-detail-root">
+        <div class="empty-state">Loading property record from database...</div>
+      </div>
+
+      <section id="property-forms-section" class="form-grid-2 hidden" style="margin-top:28px;">
+        <!-- Inquiry Form -->
+        <div class="card card-body" style="border-top:3px solid var(--navy-900);">
+          <span class="section-eyebrow">Direct Agent Desk</span>
+          <h2 style="font-size:1.25rem;margin-bottom:6px;">Submit Property Inquiry</h2>
+          <p style="font-size:0.87rem;color:var(--text-muted);margin-bottom:16px;">
+            Your question is saved directly to the database and routed to the listing agent and owner.
+          </p>
+          <div id="inq-alert" class="alert hidden"></div>
+          <form id="detail-inquiry-form">
+            <div class="form-grid-2" style="margin-bottom:12px;">
+              <div class="form-group">
+                <label for="di-name">Your Name *</label>
+                <input id="di-name" class="form-control" type="text" required placeholder="e.g. Sara Khan" />
+              </div>
+              <div class="form-group">
+                <label for="di-phone">Phone Number *</label>
+                <input id="di-phone" class="form-control" type="text" required placeholder="0300-1234567" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="di-email">Email Address</label>
+              <input id="di-email" class="form-control" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label for="di-message">Inquiry Message *</label>
+              <textarea id="di-message" class="form-control" required placeholder="Ask about price negotiation, utilities, possession, or documentation..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" id="di-submit-btn">Send Inquiry to Database</button>
+          </form>
+        </div>
+
+        <!-- Site Visit Form -->
+        <div class="card card-body" style="border-top:3px solid var(--gold-500);">
+          <span class="section-eyebrow">On-Site Inspection</span>
+          <h2 style="font-size:1.25rem;margin-bottom:6px;">Schedule a Site Visit</h2>
+          <p style="font-size:0.87rem;color:var(--text-muted);margin-bottom:16px;">
+            Book a guided inspection slot; appointments appear immediately in the Agent &amp; Buyer portals.
+          </p>
+          <div id="vis-alert" class="alert hidden"></div>
+          <form id="detail-visit-form">
+            <div class="form-grid-2" style="margin-bottom:12px;">
+              <div class="form-group">
+                <label for="dv-name">Visitor Name *</label>
+                <input id="dv-name" class="form-control" type="text" required placeholder="e.g. Sara Khan" />
+              </div>
+              <div class="form-group">
+                <label for="dv-phone">Visitor Phone *</label>
+                <input id="dv-phone" class="form-control" type="text" required placeholder="0300-1234567" />
+              </div>
+            </div>
+            <div class="form-grid-2" style="margin-bottom:12px;">
+              <div class="form-group">
+                <label for="dv-date">Preferred Date *</label>
+                <input id="dv-date" class="form-control" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="dv-time">Preferred Time *</label>
+                <input id="dv-time" class="form-control" type="time" required value="15:00" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label for="dv-notes">Visit Notes</label>
+              <textarea id="dv-notes" class="form-control" placeholder="e.g. Family visit to inspect rooms and street access..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;" id="dv-submit-btn">Confirm Site Visit Booking</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="related-section" class="hidden" style="margin-top:46px;">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Similar Portfolio Assets</span>
+            <h2 class="section-title" style="font-size:1.5rem;">Related Properties</h2>
+          </div>
+        </div>
+        <div id="related-grid" class="cards-grid-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" style="width:34px;height:38px;background:#fff;padding:3px;border-radius:4px;" />
+        <div>
+          <strong style="font-family:var(--font-heading);letter-spacing:0.06em;text-transform:uppercase;color:#fff;">Premium Property Real Estate</strong>
+          <div style="font-size:0.78rem;color:rgba(203,213,225,0.75);">Executive Real Estate &amp; Property Management System</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="report.html">Reports</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/property.js"></script>
+</body>
+</html>

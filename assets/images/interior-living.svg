@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg-int" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1a33"/>
+      <stop offset="100%" stop-color="#173361"/>
+    </linearGradient>
+    <linearGradient id="gold-int" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b8912e"/>
+      <stop offset="100%" stop-color="#e0be63"/>
+    </linearGradient>
+    <linearGradient id="window-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg-int)"/>
+
+  <!-- Architectural Perspective Room Lines -->
+  <polygon points="110,65 690,65 690,375 110,375" fill="#10254a" stroke="#365c9e" stroke-width="1.5"/>
+  <line x1="0" y1="0" x2="110" y2="65" stroke="#2a4c87" stroke-width="1.2"/>
+  <line x1="800" y1="0" x2="690" y2="65" stroke="#2a4c87" stroke-width="1.2"/>
+  <line x1="0" y1="450" x2="110" y2="375" stroke="#2a4c87" stroke-width="1.2"/>
+  <line x1="800" y1="450" x2="690" y2="375" stroke="#2a4c87" stroke-width="1.2"/>
+
+  <!-- Floor Plane -->
+  <polygon points="110,375 690,375 800,500 0,500" fill="#071226"/>
+
+  <!-- Panoramic Window Wall -->
+  <rect x="150" y="95" width="310" height="215" fill="url(#window-glow)" stroke="#93c5fd" stroke-opacity="0.5" stroke-width="1.5"/>
+  <line x1="253" y1="95" x2="253" y2="310" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="1.5"/>
+  <line x1="356" y1="95" x2="356" y2="310" stroke="#cbd5e1" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Feature Wall Paneling & Artwork -->
+  <rect x="495" y="110" width="155" height="190" fill="#0d1e3d" stroke="#2a4c87" stroke-width="1.2"/>
+  <rect x="520" y="135" width="105" height="115" fill="#152f5e" stroke="url(#gold-int)" stroke-width="1.5"/>
+  <line x1="540" y1="192" x2="605" y2="192" stroke="#e0be63" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="572" cy="175" r="20" fill="none" stroke="#93c5fd" stroke-width="1.2" opacity="0.6"/>
+
+  <!-- Minimalist Linear Sofa Silhouette -->
+  <rect x="175" y="302" width="370" height="58" rx="4" fill="#1e3f78" stroke="#6086c9" stroke-width="1.5"/>
+  <rect x="175" y="280" width="370" height="26" rx="3" fill="#16305e" stroke="#4d73b8" stroke-width="1.2"/>
+  <rect x="170" y="294" width="22" height="66" rx="3" fill="#234887" stroke="#6086c9" stroke-width="1.2"/>
+  <rect x="528" y="294" width="22" height="66" rx="3" fill="#234887" stroke="#6086c9" stroke-width="1.2"/>
+
+  <!-- Architectural Coffee Table & Pendant Light -->
+  <rect x="275" y="366" width="170" height="14" rx="2" fill="#e2e8f0"/>
+  <line x1="295" y1="380" x2="295" y2="402" stroke="url(#gold-int)" stroke-width="2"/>
+  <line x1="425" y1="380" x2="425" y2="402" stroke="url(#gold-int)" stroke-width="2"/>
+
+  <line x1="360" y1="0" x2="360" y2="78" stroke="url(#gold-int)" stroke-width="1.5"/>
+  <polygon points="330,78 390,78 378,94 342,94" fill="#e0be63" opacity="0.85"/>
+
+  <!-- Minimal Architectural Spec Tag -->
+  <g transform="translate(36, 422)">
+    <rect width="340" height="44" rx="4" fill="#0c1f3f" stroke="#264b8a" stroke-width="1"/>
+    <rect width="4" height="44" fill="url(#gold-int)"/>
+    <text x="18" y="20" font-family="'Montserrat', 'Inter', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#e0be63">INTERIOR ARCHITECTURE</text>
+    <text x="18" y="35" font-family="'Inter', Arial, sans-serif" font-size="12" font-weight="500" fill="#e2e8f0">Executive Lounge &amp; Living Suite</text>
+  </g>
+</svg>

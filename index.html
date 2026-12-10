@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Property Real Estate | Executive Property Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/commander-city-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" class="brand-mark" />
+        <span class="brand-wordmark">
+          <span class="brand-title">Premium Property</span>
+          <small>Real Estate</small>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about-software">Overview</a>
+        <a href="properties.html">Properties</a>
+        <a href="report.html">Reports</a>
+        <a href="contact.html">Contact</a>
+        <a href="#portals-section">Client Portals</a>
+      </nav>
+
+      <div class="nav-actions" id="home-nav-actions">
+        <a href="login.html?role=buyer" class="btn btn-outline">Buyer Login</a>
+        <a href="login.html?role=owner" class="btn btn-outline">Owner Login</a>
+        <a href="login.html?role=agent" class="btn btn-primary">Agent Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Executive Architectural Hero -->
+  <section class="hero" id="about-software">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Premium Property Real Estate &middot; REPMS</span>
+        <h1>Executive Real Estate &amp; Property Asset Management</h1>
+        <p>
+          <strong>Premium Property Real Estate</strong> delivers a unified Real Estate &amp; Property
+          Management System built for <strong>Senior Agents</strong>, <strong>Property Owners</strong>,
+          and <strong>Prospective Buyers</strong>. Manage verified listings, high-resolution property
+          portfolios, owner records, client inquiries, and scheduled site inspections inside isolated,
+          cryptographically protected role portals.
+        </p>
+        <div class="hero-cta">
+          <a href="#listings-section" class="btn btn-white btn-lg">Explore Properties</a>
+          <a href="login.html" class="btn btn-outline btn-lg hero-btn-ghost">
+            Access Portal Login
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Platform Capabilities</h3>
+        <ul class="hero-checklist">
+          <li>
+            <span class="check-dot">&#10003;</span>
+            <span><strong>Three Isolated Portals:</strong> Dedicated workspaces and strict role access for Agents, Owners, and Buyers.</span>
+          </li>
+          <li>
+            <span class="check-dot">&#10003;</span>
+            <span><strong>Five Structured Registries:</strong> Connected records for Properties, Media, Owners, Inquiries, and Site Visits.</span>
+          </li>
+          <li>
+            <span class="check-dot">&#10003;</span>
+            <span><strong>Precision Filtering &amp; CRUD:</strong> Filter accurately by city, PKR valuation, and square footage with full record control.</span>
+          </li>
+          <li>
+            <span class="check-dot">&#10003;</span>
+            <span><strong>Executive Totals &amp; Reports:</strong> Real-time portfolio valuation metrics and print-ready summary sheets.</span>
+          </li>
+          <li>
+            <span class="check-dot">&#10003;</span>
+            <span><strong>Cryptographic Access Control:</strong> Salted multi-round SHA-256 hashing secures every user credential.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Search Filter Bar -->
+  <section class="container">
+    <div class="search-bar-card">
+      <div class="search-bar-title">Search Portfolio by Location, Valuation &amp; Area</div>
+      <form id="home-search-form" class="filter-grid">
+        <div class="form-group">
+          <label for="f-keyword">Keyword</label>
+          <input id="f-keyword" class="form-control" type="text" placeholder="e.g. DHA, Villa, Plot" />
+        </div>
+        <div class="form-group">
+          <label for="f-city">City</label>
+          <select id="f-city" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label for="f-type">Property Type</label>
+          <select id="f-type" class="form-control">
+            <option value="all">All Types</option>
+            <option value="House">House</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Plot">Plot</option>
+            <option value="Commercial">Commercial</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-min-price">Min Price (PKR)</label>
+          <input id="f-min-price" class="form-control" type="number" min="0" step="100000" placeholder="e.g. 5000000" />
+        </div>
+        <div class="form-group">
+          <label for="f-max-price">Max Price (PKR)</label>
+          <input id="f-max-price" class="form-control" type="number" min="0" step="100000" placeholder="e.g. 50000000" />
+        </div>
+        <div class="form-group">
+          <label for="f-min-size">Min Size (Sq. Ft.)</label>
+          <input id="f-min-size" class="form-control" type="number" min="0" step="50" placeholder="e.g. 1125" />
+        </div>
+        <div class="form-group">
+          <label for="f-max-size">Max Size (Sq. Ft.)</label>
+          <input id="f-max-size" class="form-control" type="number" min="0" step="50" placeholder="e.g. 4500" />
+        </div>
+        <div class="form-group" style="display:flex;flex-direction:row;gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Search</button>
+          <button type="button" id="f-reset-btn" class="btn btn-outline">Reset</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Live Property Listings -->
+  <section class="section" id="listings-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Curated Inventory</span>
+          <h2 class="section-title">Featured Property Portfolio</h2>
+          <p class="section-subtitle" id="listings-count-text">Loading properties...</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="properties.html" class="btn btn-outline">Full Property Directory</a>
+          <a href="login.html?role=buyer" class="btn btn-soft">Buyer Sign-In to Inquire or Schedule Visit</a>
+        </div>
+      </div>
+
+      <div id="home-listings-grid" class="cards-grid-3"></div>
+    </div>
+  </section>
+
+  <!-- Three Role Portals -->
+  <section class="section section-white" id="portals-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Role-Based Workspaces</span>
+          <h2 class="section-title">Dedicated Portals for Every Stakeholder</h2>
+          <p class="section-subtitle">
+            Each role authenticates into a dedicated, strictly scoped operational console.
+          </p>
+        </div>
+      </div>
+
+      <div class="cards-grid-3">
+        <div class="card role-card">
+          <div class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01M9 13h.01M15 13h.01" />
+            </svg>
+          </div>
+          <h3>Agent Portal</h3>
+          <p style="color:var(--text-muted);font-size:0.91rem;">
+            Full agency oversight across all five data registries and executive portfolio reporting.
+          </p>
+          <ul>
+            <li>Executive Totals Dashboard &amp; Print Reports</li>
+            <li>Create, Edit, Filter &amp; Archive Properties</li>
+            <li>Curate Property Media &amp; Cover Selections</li>
+            <li>Manage Owners, Inquiries &amp; Site Visits</li>
+          </ul>
+          <a href="login.html?role=agent" class="btn btn-primary">Enter Agent Portal</a>
+        </div>
+
+        <div class="card role-card">
+          <div class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" />
+              <path d="M9.5 12l1.75 1.75L15 10" />
+            </svg>
+          </div>
+          <h3>Owner Portal</h3>
+          <p style="color:var(--text-muted);font-size:0.91rem;">
+            Private portfolio command center for property owners to manage their registered assets.
+          </p>
+          <ul>
+            <li>Owner Portfolio Valuation &amp; Summary Report</li>
+            <li>Manage Owned Listings &amp; Asset Status</li>
+            <li>Upload &amp; Curate Asset Photography</li>
+            <li>Respond to Inquiries &amp; Approve Site Visits</li>
+          </ul>
+          <a href="login.html?role=owner" class="btn btn-primary">Enter Owner Portal</a>
+        </div>
+
+        <div class="card role-card">
+          <div class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+              <path d="M11 8v6M8 11h6" />
+            </svg>
+          </div>
+          <h3>Buyer Portal</h3>
+          <p style="color:var(--text-muted);font-size:0.91rem;">
+            Streamlined acquisition workspace for buyers to evaluate listings and book viewings.
+          </p>
+          <ul>
+            <li>Personal Acquisition Dashboard &amp; Activity Log</li>
+            <li>Filter Properties by City, Valuation &amp; Area</li>
+            <li>Submit, Track &amp; Update Property Inquiries</li>
+            <li>Schedule, Reschedule &amp; Manage Site Visits</li>
+          </ul>
+          <a href="login.html?role=buyer" class="btn btn-primary">Enter Buyer Portal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Data Tables Architecture -->
+  <section class="section" id="tables-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">System Architecture</span>
+          <h2 class="section-title">Built Around Five Integrated Registries</h2>
+          <p class="section-subtitle">
+            Structured relational storage with full create, update, search, delete, and report capabilities.
+          </p>
+        </div>
+      </div>
+
+      <div class="cards-grid-4">
+        <div class="card module-card">
+          <div class="module-num">Registry 01</div>
+          <h4 style="margin-bottom:8px;">Properties</h4>
+          <p style="font-size:0.87rem;color:var(--text-muted);">
+            Stores title, city, street address, PKR valuation, area in Sq. Ft., classification, bedrooms, status, and owner reference.
+          </p>
+        </div>
+        <div class="card module-card">
+          <div class="module-num">Registry 02</div>
+          <h4 style="margin-bottom:8px;">Property Media</h4>
+          <p style="font-size:0.87rem;color:var(--text-muted);">
+            Manages multiple property visuals via URL or local upload, including descriptive captions and primary cover assignment.
+          </p>
+        </div>
+        <div class="card module-card">
+          <div class="module-num">Registry 03</div>
+          <h4 style="margin-bottom:8px;">Owners</h4>
+          <p style="font-size:0.87rem;color:var(--text-muted);">
+            Maintains verified owner records including contact details, city, address, and CNIC linked directly to portfolio assets.
+          </p>
+        </div>
+        <div class="card module-card">
+          <div class="module-num">Registries 04 &amp; 05</div>
+          <h4 style="margin-bottom:8px;">Inquiries &amp; Site Visits</h4>
+          <p style="font-size:0.87rem;color:var(--text-muted);">
+            Coordinates buyer questions, official agent responses, and scheduled on-site property inspections with status tracking.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" style="width:34px;height:38px;background:#fff;padding:3px;border-radius:4px;" />
+        <div>
+          <strong style="font-family:var(--font-heading);letter-spacing:0.06em;text-transform:uppercase;color:#fff;">Premium Property Real Estate</strong>
+          <div style="font-size:0.78rem;color:rgba(203,213,225,0.75);">Executive Real Estate &amp; Property Management System</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="properties.html">Properties</a>
+        <a href="report.html">Reports</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html?role=agent">Agent Portal</a>
+        <a href="login.html?role=owner">Owner Portal</a>
+        <a href="login.html?role=buyer">Buyer Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Valuation | Premium Property Real Estate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/commander-city-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" class="brand-mark" />
+        <span class="brand-wordmark">
+          <span class="brand-title">Premium Property</span>
+          <small>Real Estate</small>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="report.html">Reports</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+
+      <div class="nav-actions" id="home-nav-actions">
+        <a href="login.html?role=buyer" class="btn btn-outline">Buyer Login</a>
+        <a href="login.html?role=owner" class="btn btn-outline">Owner Login</a>
+        <a href="login.html?role=agent" class="btn btn-primary">Agent Login</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:46px 0 64px;">
+    <div class="container">
+      <span class="hero-badge">Advisory &amp; Asset Appraisal</span>
+      <h1 style="font-size:2.2rem;">Agency Advisors &amp; Valuation Desk</h1>
+      <p style="margin-bottom:0;">
+        Connect with senior advisors, inspect regional inventory coverage, or submit a property valuation request stored directly in the database.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container form-grid-2" style="align-items:start;">
+      <!-- Consultation Request Form -->
+      <div class="card card-body" style="border-top:3px solid var(--gold-500);padding:26px;">
+        <span class="section-eyebrow">Database Consultation Registry</span>
+        <h2 style="font-size:1.35rem;margin-bottom:6px;">Request Valuation or Advisory</h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;">
+          Submissions are saved to the SQLite <code>consultations</code> table for review inside the Agent Console.
+        </p>
+        <div id="con-alert" class="alert hidden"></div>
+        <form id="consultation-form">
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="c-name">Full Name *</label>
+              <input id="c-name" class="form-control" type="text" required placeholder="e.g. Usman Malik" />
+            </div>
+            <div class="form-group">
+              <label for="c-phone">Phone Number *</label>
+              <input id="c-phone" class="form-control" type="text" required placeholder="0300-1234567" />
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="c-email">Email Address</label>
+              <input id="c-email" class="form-control" type="email" placeholder="usman@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="c-city">City</label>
+              <select id="c-city" class="form-control"></select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="c-service">Service Type</label>
+            <select id="c-service" class="form-control">
+              <option value="Property Valuation">Property Valuation</option>
+              <option value="List Property for Sale">List Property for Sale</option>
+              <option value="Portfolio Management">Portfolio Management</option>
+              <option value="Corporate Leasing">Corporate Leasing</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label for="c-message">Details *</label>
+            <textarea id="c-message" class="form-control" required placeholder="Describe the property location, size, or advisory requirement..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="c-submit-btn">Submit Consultation Request</button>
+        </form>
+      </div>
+
+      <!-- Advisors & Regional Coverage from SQLite -->
+      <div style="display:grid;gap:20px;">
+        <div class="card card-body" style="border-top:3px solid var(--navy-900);padding:24px;">
+          <span class="section-eyebrow">Registered Representatives</span>
+          <h3 style="margin-bottom:12px;">Senior Agency Advisors</h3>
+          <div id="advisors-list">Loading advisors...</div>
+        </div>
+
+        <div class="card card-body" style="padding:24px;">
+          <span class="section-eyebrow">Live SQLite Coverage</span>
+          <h3 style="margin-bottom:12px;">Active City Portfolios</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>City</th><th>Available</th><th>Total Value</th><th></th></tr>
+              </thead>
+              <tbody id="city-coverage-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" style="width:34px;height:38px;background:#fff;padding:3px;border-radius:4px;" />
+        <div>
+          <strong style="font-family:var(--font-heading);letter-spacing:0.06em;text-transform:uppercase;color:#fff;">Premium Property Real Estate</strong>
+          <div style="font-size:0.78rem;color:rgba(203,213,225,0.75);">Executive Real Estate &amp; Property Management System</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="report.html">Reports</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/contact.js"></script>
+</body>
+</html>

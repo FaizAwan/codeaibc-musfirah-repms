@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Portal | Premium Property Real Estate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/commander-city-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" class="brand-mark" />
+        <span class="brand-wordmark">
+          <span class="brand-title">Premium Property</span>
+          <small>Owner Workspace</small>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="report.html" class="btn btn-soft btn-sm">Valuation Report</a>
+        <a href="index.html" class="btn btn-outline btn-sm">Public Portfolio</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="ZBAuth.logout('login.html?role=owner')">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-role-box">
+        <span class="sidebar-role-badge">Owner Portal</span>
+        <div id="owner-user-name" style="font-family:var(--font-heading);font-weight:700;font-size:0.93rem;">Loading...</div>
+        <div id="owner-user-email" style="font-size:0.78rem;margin-top:2px;"></div>
+      </div>
+      <button class="sidebar-btn active" data-tab="dashboard" onclick="switchOwnerTab('dashboard')">
+        <span>Dashboard</span>
+      </button>
+      <button class="sidebar-btn" data-tab="properties" onclick="switchOwnerTab('properties')">
+        <span>My Properties</span>
+        <span class="sidebar-count" id="cnt-owner-properties">0</span>
+      </button>
+      <button class="sidebar-btn" data-tab="inquiries" onclick="switchOwnerTab('inquiries')">
+        <span>Inquiries</span>
+        <span class="sidebar-count" id="cnt-owner-inquiries">0</span>
+      </button>
+      <button class="sidebar-btn" data-tab="visits" onclick="switchOwnerTab('visits')">
+        <span>Site Visits</span>
+        <span class="sidebar-count" id="cnt-owner-visits">0</span>
+      </button>
+    </aside>
+
+    <main class="main-panel">
+      <section id="tab-dashboard" class="tab-view">
+        <div class="panel-header">
+          <div>
+            <h1>Owner Portfolio Overview</h1>
+            <p>Summary of the properties you have registered with Premium Property Real Estate.</p>
+          </div>
+        </div>
+        <div class="stats-grid" id="owner-stats-grid"></div>
+      </section>
+
+      <section id="tab-properties" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>My Properties</h1>
+            <p>Listings registered under your owner profile.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title &amp; Address</th>
+                <th>City</th>
+                <th>Valuation</th>
+                <th>Area</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="owner-properties-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-inquiries" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>Inquiries on My Properties</h1>
+            <p>Buyer questions about your listings.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Buyer</th>
+                <th>Message &amp; Reply</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="owner-inquiries-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-visits" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>Site Visits on My Properties</h1>
+            <p>Scheduled and completed inspections of your listings.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Visitor</th>
+                <th>Date &amp; Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="owner-visits-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/owner.js"></script>
+</body>
+</html>

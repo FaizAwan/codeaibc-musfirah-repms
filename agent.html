@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Console | Premium Property Real Estate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/commander-city-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" class="brand-mark" />
+        <span class="brand-wordmark">
+          <span class="brand-title">Premium Property</span>
+          <small>Agent Workspace</small>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="report.html" class="btn btn-soft btn-sm">Executive Report</a>
+        <a href="index.html" class="btn btn-outline btn-sm">Public Portfolio</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="ZBAuth.logout('login.html?role=agent')">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-role-box">
+        <span class="sidebar-role-badge">Agent Portal</span>
+        <div id="agent-user-name" style="font-family:var(--font-heading);font-weight:700;font-size:0.93rem;">Loading...</div>
+        <div id="agent-user-email" style="font-size:0.78rem;margin-top:2px;"></div>
+      </div>
+
+      <button class="sidebar-btn active" data-tab="dashboard" onclick="switchAgentTab('dashboard')">
+        <span>Dashboard &amp; Totals</span>
+      </button>
+      <button class="sidebar-btn" data-tab="properties" onclick="switchAgentTab('properties')">
+        <span>Properties</span>
+        <span class="sidebar-count" id="cnt-properties">0</span>
+      </button>
+      <button class="sidebar-btn" data-tab="photos" onclick="switchAgentTab('photos')">
+        <span>Property Media</span>
+        <span class="sidebar-count" id="cnt-photos">0</span>
+      </button>
+      <button class="sidebar-btn" data-tab="owners" onclick="switchAgentTab('owners')">
+        <span>Owners</span>
+        <span class="sidebar-count" id="cnt-owners">0</span>
+      </button>
+      <button class="sidebar-btn" data-tab="inquiries" onclick="switchAgentTab('inquiries')">
+        <span>Inquiries</span>
+        <span class="sidebar-count" id="cnt-inquiries">0</span>
+      </button>
+      <button class="sidebar-btn" data-tab="visits" onclick="switchAgentTab('visits')">
+        <span>Site Visits</span>
+        <span class="sidebar-count" id="cnt-visits">0</span>
+      </button>
+      <button class="sidebar-btn" data-tab="consultations" onclick="switchAgentTab('consultations')">
+        <span>Consultations</span>
+        <span class="sidebar-count" id="cnt-consultations">0</span>
+      </button>
+
+      <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="resetDemo()">Reset Demo Data</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <!-- 1. DASHBOARD -->
+      <section id="tab-dashboard" class="tab-view">
+        <div class="panel-header">
+          <div>
+            <h1>Executive Totals Dashboard</h1>
+            <p>Consolidated overview across properties, media assets, owners, inquiries, and site visits.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="agent-stats-grid"></div>
+
+        <div class="form-grid-2">
+          <div class="card card-body">
+            <h3 style="margin-bottom:12px;color:var(--navy-900);font-size:1rem;">Recent Inquiries</h3>
+            <div id="dash-recent-inquiries"></div>
+          </div>
+          <div class="card card-body">
+            <h3 style="margin-bottom:12px;color:var(--navy-900);font-size:1rem;">Upcoming Site Visits</h3>
+            <div id="dash-recent-visits"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROPERTIES CRUD + SEARCH -->
+      <section id="tab-properties" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>Properties Management</h1>
+            <p>Filter by city, valuation, or area, and add, edit, or remove property listings.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openPropertyModal()">+ Add Property</button>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="p-search-kw">Search Keyword</label>
+              <input id="p-search-kw" class="form-control" type="text" placeholder="Title or address..." oninput="renderPropertiesTable()" />
+            </div>
+            <div class="form-group">
+              <label for="p-search-city">City</label>
+              <select id="p-search-city" class="form-control" onchange="renderPropertiesTable()"></select>
+            </div>
+            <div class="form-group">
+              <label for="p-search-min-price">Min Price (PKR)</label>
+              <input id="p-search-min-price" class="form-control" type="number" min="0" placeholder="Min price" oninput="renderPropertiesTable()" />
+            </div>
+            <div class="form-group">
+              <label for="p-search-max-price">Max Price (PKR)</label>
+              <input id="p-search-max-price" class="form-control" type="number" min="0" placeholder="Max price" oninput="renderPropertiesTable()" />
+            </div>
+            <div class="form-group">
+              <label for="p-search-min-size">Min Size (Sq. Ft.)</label>
+              <input id="p-search-min-size" class="form-control" type="number" min="0" placeholder="Min size" oninput="renderPropertiesTable()" />
+            </div>
+            <div class="form-group">
+              <label for="p-search-max-size">Max Size (Sq. Ft.)</label>
+              <input id="p-search-max-size" class="form-control" type="number" min="0" placeholder="Max size" oninput="renderPropertiesTable()" />
+            </div>
+            <div class="form-group">
+              <label for="p-search-status">Status</label>
+              <select id="p-search-status" class="form-control" onchange="renderPropertiesTable()">
+                <option value="all">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Sold">Sold</option>
+                <option value="Rented">Rented</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <button type="button" class="btn btn-outline" onclick="resetPropFilters()">Reset Filters</button>
+            </div>
+          </div>
+          <div id="p-filter-count" style="margin-top:12px;font-size:0.83rem;color:var(--text-muted);font-weight:600;"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Title &amp; Address</th>
+                <th>City</th>
+                <th>Valuation</th>
+                <th>Area</th>
+                <th>Owner</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="properties-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. PHOTOS CRUD + SEARCH -->
+      <section id="tab-photos" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>Property Media</h1>
+            <p>Search, upload (URL or local file), assign cover images, or remove property photos.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openPhotoModal()">+ Add Photo</button>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="ph-search-kw">Search Caption</label>
+              <input id="ph-search-kw" class="form-control" type="text" placeholder="Search photo caption..." oninput="renderPhotosTable()" />
+            </div>
+            <div class="form-group">
+              <label for="ph-search-prop">Filter by Property</label>
+              <select id="ph-search-prop" class="form-control" onchange="renderPhotosTable()"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Preview</th>
+                <th>Property</th>
+                <th>Caption</th>
+                <th>Cover</th>
+                <th>Added On</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="photos-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. OWNERS CRUD + SEARCH -->
+      <section id="tab-owners" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>Property Owners</h1>
+            <p>Search, register, update, or remove verified property owner profiles.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openOwnerModal()">+ Add Owner</button>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="own-search-kw">Search Owners</label>
+              <input id="own-search-kw" class="form-control" type="text" placeholder="Search by name, phone, email, city..." oninput="renderOwnersTable()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>City</th>
+                <th>Properties Owned</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="owners-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. INQUIRIES CRUD + SEARCH -->
+      <section id="tab-inquiries" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>Buyer Inquiries</h1>
+            <p>Track, respond to, update status, or manage buyer inquiries across listings.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openInquiryModal()">+ Add Inquiry</button>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="inq-search-kw">Search Inquiries</label>
+              <input id="inq-search-kw" class="form-control" type="text" placeholder="Buyer name, message, property..." oninput="renderInquiriesTable()" />
+            </div>
+            <div class="form-group">
+              <label for="inq-search-status">Status</label>
+              <select id="inq-search-status" class="form-control" onchange="renderInquiriesTable()">
+                <option value="all">All Statuses</option>
+                <option value="New">New</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Buyer</th>
+                <th>Message &amp; Reply</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inquiries-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. SITE VISITS CRUD + SEARCH -->
+      <section id="tab-visits" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>Site Visits Schedule</h1>
+            <p>Schedule, reschedule, mark completed, or remove property inspection appointments.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openVisitModal()">+ Schedule Visit</button>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="vis-search-kw">Search Visits</label>
+              <input id="vis-search-kw" class="form-control" type="text" placeholder="Visitor name, property, notes..." oninput="renderVisitsTable()" />
+            </div>
+            <div class="form-group">
+              <label for="vis-search-status">Status</label>
+              <select id="vis-search-status" class="form-control" onchange="renderVisitsTable()">
+                <option value="all">All Statuses</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Visitor</th>
+                <th>Date &amp; Time</th>
+                <th>Notes</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="visits-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. CONSULTATIONS -->
+      <section id="tab-consultations" class="tab-view hidden">
+        <div class="panel-header">
+          <div>
+            <h1>Valuation &amp; Consultation Requests</h1>
+            <p>Client valuation and advisory inquiries submitted from the Contact page.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>City &amp; Service</th>
+                <th>Details</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="consultations-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Property Modal -->
+  <div class="modal-backdrop" id="modal-property">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="mp-heading">Add Property</h3>
+        <button class="modal-close" type="button" onclick="ZBUI.closeModal('modal-property')">&times;</button>
+      </div>
+      <form id="form-property">
+        <div class="modal-body">
+          <input type="hidden" id="mp-id" />
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="mp-title">Property Title *</label>
+            <input id="mp-title" class="form-control" type="text" required placeholder="e.g. 10 Marla Villa in DHA" />
+          </div>
+          <div class="form-grid-3" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="mp-city">City *</label>
+              <input id="mp-city" class="form-control" type="text" required placeholder="Lahore" />
+            </div>
+            <div class="form-group">
+              <label for="mp-type">Type *</label>
+              <select id="mp-type" class="form-control">
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Plot">Plot</option>
+                <option value="Commercial">Commercial</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mp-status">Status *</label>
+              <select id="mp-status" class="form-control">
+                <option value="Available">Available</option>
+                <option value="Sold">Sold</option>
+                <option value="Rented">Rented</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-3" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="mp-price">Price (PKR) *</label>
+              <input id="mp-price" class="form-control" type="number" min="1" required placeholder="25000000" />
+            </div>
+            <div class="form-group">
+              <label for="mp-size-sqft">Size (Sq. Ft.) *</label>
+              <input id="mp-size-sqft" class="form-control" type="number" min="50" required placeholder="2250" />
+            </div>
+            <div class="form-group">
+              <label for="mp-size-label">Size Label</label>
+              <input id="mp-size-label" class="form-control" type="text" placeholder="e.g. 10 Marla" />
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="mp-owner">Owner *</label>
+              <select id="mp-owner" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="mp-beds">Bedrooms</label>
+              <input id="mp-beds" class="form-control" type="number" min="0" value="3" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="mp-address">Address *</label>
+            <input id="mp-address" class="form-control" type="text" required placeholder="Street, Block, Sector" />
+          </div>
+          <div class="form-group">
+            <label for="mp-desc">Description</label>
+            <textarea id="mp-desc" class="form-control" placeholder="Key property highlights..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="ZBUI.closeModal('modal-property')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Property</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Photo Modal -->
+  <div class="modal-backdrop" id="modal-photo">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="mph-heading">Add Photo</h3>
+        <button class="modal-close" type="button" onclick="ZBUI.closeModal('modal-photo')">&times;</button>
+      </div>
+      <form id="form-photo">
+        <div class="modal-body">
+          <input type="hidden" id="mph-id" />
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="mph-prop">Property *</label>
+            <select id="mph-prop" class="form-control" required></select>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="mph-url">Image URL (or upload file below)</label>
+            <input id="mph-url" class="form-control" type="text" placeholder="https://images.unsplash.com/photo-..." />
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="mph-file">Or Upload Local Image File</label>
+            <input id="mph-file" class="form-control" type="file" accept="image/*" />
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="mph-caption">Caption</label>
+            <input id="mph-caption" class="form-control" type="text" placeholder="e.g. Front Elevation View" />
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:0.88rem;">
+            <input id="mph-cover" type="checkbox" /> Set as Cover Photo for this Property
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="ZBUI.closeModal('modal-photo')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Photo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner Modal -->
+  <div class="modal-backdrop" id="modal-owner">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="mo-heading">Add Owner</h3>
+        <button class="modal-close" type="button" onclick="ZBUI.closeModal('modal-owner')">&times;</button>
+      </div>
+      <form id="form-owner">
+        <div class="modal-body">
+          <input type="hidden" id="mo-id" />
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="mo-name">Full Name *</label>
+              <input id="mo-name" class="form-control" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="mo-phone">Phone *</label>
+              <input id="mo-phone" class="form-control" type="text" required />
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="mo-email">Email</label>
+              <input id="mo-email" class="form-control" type="email" />
+            </div>
+            <div class="form-group">
+              <label for="mo-city">City *</label>
+              <input id="mo-city" class="form-control" type="text" required />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="mo-cnic">CNIC / National ID</label>
+              <input id="mo-cnic" class="form-control" type="text" placeholder="35202-0000000-0" />
+            </div>
+            <div class="form-group">
+              <label for="mo-address">Address</label>
+              <input id="mo-address" class="form-control" type="text" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="ZBUI.closeModal('modal-owner')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Owner</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inquiry Modal -->
+  <div class="modal-backdrop" id="modal-inquiry">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="mi-heading">Add / Edit Inquiry</h3>
+        <button class="modal-close" type="button" onclick="ZBUI.closeModal('modal-inquiry')">&times;</button>
+      </div>
+      <form id="form-inquiry">
+        <div class="modal-body">
+          <input type="hidden" id="mi-id" />
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="mi-prop">Property *</label>
+              <select id="mi-prop" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="mi-status">Status</label>
+              <select id="mi-status" class="form-control">
+                <option value="New">New</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-3" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="mi-name">Buyer Name *</label>
+              <input id="mi-name" class="form-control" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="mi-phone">Buyer Phone</label>
+              <input id="mi-phone" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label for="mi-email">Buyer Email</label>
+              <input id="mi-email" class="form-control" type="email" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="mi-message">Inquiry Message *</label>
+            <textarea id="mi-message" class="form-control" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="mi-reply">Agent Reply</label>
+            <textarea id="mi-reply" class="form-control" placeholder="Write response to buyer..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="ZBUI.closeModal('modal-inquiry')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Inquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site Visit Modal -->
+  <div class="modal-backdrop" id="modal-visit">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="mv-heading">Schedule / Edit Site Visit</h3>
+        <button class="modal-close" type="button" onclick="ZBUI.closeModal('modal-visit')">&times;</button>
+      </div>
+      <form id="form-visit">
+        <div class="modal-body">
+          <input type="hidden" id="mv-id" />
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="mv-prop">Property *</label>
+              <select id="mv-prop" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="mv-status">Status</label>
+              <select id="mv-status" class="form-control">
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="mv-name">Visitor Name *</label>
+              <input id="mv-name" class="form-control" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="mv-phone">Visitor Phone *</label>
+              <input id="mv-phone" class="form-control" type="text" required />
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label for="mv-date">Visit Date *</label>
+              <input id="mv-date" class="form-control" type="date" required />
+            </div>
+            <div class="form-group">
+              <label for="mv-time">Visit Time *</label>
+              <input id="mv-time" class="form-control" type="time" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="mv-notes">Visit Notes</label>
+            <textarea id="mv-notes" class="form-control" placeholder="Notes for site visit..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="ZBUI.closeModal('modal-visit')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Visit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/agent.js"></script>
+</body>
+</html>

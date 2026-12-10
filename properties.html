@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Directory | Premium Property Real Estate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/commander-city-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" class="brand-mark" />
+        <span class="brand-wordmark">
+          <span class="brand-title">Premium Property</span>
+          <small>Real Estate</small>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="properties.html" class="active">Properties</a>
+        <a href="report.html">Reports</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions" id="home-nav-actions">
+        <a href="login.html?role=buyer" class="btn btn-outline">Buyer Login</a>
+        <a href="login.html?role=owner" class="btn btn-outline">Owner Login</a>
+        <a href="login.html?role=agent" class="btn btn-primary">Agent Login</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:46px 0 68px;">
+    <div class="container">
+      <span class="hero-badge">Live SQLite Property Registry</span>
+      <h1 style="font-size:2.2rem;">Verified Real Estate Directory</h1>
+      <p style="margin-bottom:0;">
+        Browse all registered residences, apartments, commercial floors, and investment parcels directly from the database.
+      </p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="search-bar-card">
+      <div class="search-bar-title">Advanced Database Search &amp; Sorting</div>
+      <form id="dir-search-form" class="filter-grid">
+        <div class="form-group">
+          <label for="d-keyword">Keyword</label>
+          <input id="d-keyword" class="form-control" type="text" placeholder="Title, street, sector..." />
+        </div>
+        <div class="form-group">
+          <label for="d-city">City</label>
+          <select id="d-city" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label for="d-type">Property Type</label>
+          <select id="d-type" class="form-control">
+            <option value="all">All Types</option>
+            <option value="House">House</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Plot">Plot</option>
+            <option value="Commercial">Commercial</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="d-status">Availability</label>
+          <select id="d-status" class="form-control">
+            <option value="all">All Statuses</option>
+            <option value="Available">Available</option>
+            <option value="Sold">Sold</option>
+            <option value="Rented">Rented</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="d-min-price">Min Price (PKR)</label>
+          <input id="d-min-price" class="form-control" type="number" min="0" step="100000" placeholder="e.g. 5000000" />
+        </div>
+        <div class="form-group">
+          <label for="d-max-price">Max Price (PKR)</label>
+          <input id="d-max-price" class="form-control" type="number" min="0" step="100000" placeholder="e.g. 90000000" />
+        </div>
+        <div class="form-group">
+          <label for="d-min-size">Min Size (Sq. Ft.)</label>
+          <input id="d-min-size" class="form-control" type="number" min="0" step="50" placeholder="e.g. 1125" />
+        </div>
+        <div class="form-group">
+          <label for="d-min-beds">Min Bedrooms</label>
+          <select id="d-min-beds" class="form-control">
+            <option value="all">Any</option>
+            <option value="1">1+ Beds</option>
+            <option value="2">2+ Beds</option>
+            <option value="3">3+ Beds</option>
+            <option value="4">4+ Beds</option>
+            <option value="5">5+ Beds</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="d-sort">Sort Order</label>
+          <select id="d-sort" class="form-control">
+            <option value="newest">Newest Listed</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="size_desc">Area: Largest First</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:flex;flex-direction:row;gap:8px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Filter</button>
+          <button type="button" id="d-reset-btn" class="btn btn-outline">Reset</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Database Query Results</span>
+          <h2 class="section-title">All Properties</h2>
+          <p class="section-subtitle" id="dir-count-text">Querying database...</p>
+        </div>
+        <a href="report.html" class="btn btn-soft">Open Valuation Report</a>
+      </div>
+
+      <div id="dir-listings-grid" class="cards-grid-3"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" style="width:34px;height:38px;background:#fff;padding:3px;border-radius:4px;" />
+        <div>
+          <strong style="font-family:var(--font-heading);letter-spacing:0.06em;text-transform:uppercase;color:#fff;">Premium Property Real Estate</strong>
+          <div style="font-size:0.78rem;color:rgba(203,213,225,0.75);">Executive Real Estate &amp; Property Management System</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="report.html">Reports</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html?role=agent">Agent Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/properties.js"></script>
+</body>
+</html>

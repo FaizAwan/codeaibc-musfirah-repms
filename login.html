@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Access | Premium Property Real Estate</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/commander-city-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/commander-city-mark.svg" alt="Premium Property Real Estate Crest" class="brand-mark" />
+        <span class="brand-wordmark">
+          <span class="brand-title">Premium Property</span>
+          <small>Real Estate</small>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">Return to Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo-header">
+        <img src="assets/images/commander-city-logo.svg" alt="Premium Property Real Estate Logo" />
+        <h1 style="font-family:var(--font-editorial);font-size:1.55rem;color:var(--navy-900);margin-bottom:4px;">Portal Authentication</h1>
+        <p style="font-size:0.88rem;color:var(--text-muted);">
+          Select your role to access your dedicated property management workspace.
+        </p>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="role-tabs" id="role-tabs">
+        <button type="button" class="role-tab active" data-role="agent">Agent</button>
+        <button type="button" class="role-tab" data-role="owner">Owner</button>
+        <button type="button" class="role-tab" data-role="buyer">Buyer</button>
+      </div>
+
+      <!-- Sign In / Register Switch -->
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="mode-login-btn">Sign In</button>
+        <button type="button" class="mode-btn" id="mode-register-btn">Create Account</button>
+      </div>
+
+      <div id="auth-error" class="alert alert-danger hidden"></div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label for="login-email">Email Address</label>
+          <input id="login-email" class="form-control" type="email" required placeholder="you@commandercity.pk" />
+        </div>
+        <div class="form-group" style="margin-bottom:18px;">
+          <label for="login-password">Password</label>
+          <div style="display:flex;gap:8px;">
+            <input id="login-password" class="form-control" type="password" required placeholder="Enter password" />
+            <button type="button" class="btn btn-outline btn-sm" id="toggle-login-pw">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="login-submit-btn">
+          Login as Agent
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden">
+        <div class="form-grid-2" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" class="form-control" type="text" required placeholder="e.g. Ali Raza" />
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">Phone Number</label>
+            <input id="reg-phone" class="form-control" type="text" required placeholder="0300-1234567" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px;">
+          <label for="reg-email">Email Address</label>
+          <input id="reg-email" class="form-control" type="email" required placeholder="ali@example.com" />
+        </div>
+
+        <div class="form-grid-2 owner-only-fields hidden" id="owner-extra-fields" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label for="reg-city">City</label>
+            <input id="reg-city" class="form-control" type="text" placeholder="Lahore" value="Lahore" />
+          </div>
+          <div class="form-group">
+            <label for="reg-address">Address</label>
+            <input id="reg-address" class="form-control" type="text" placeholder="DHA / Model Town" />
+          </div>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom:18px;">
+          <div class="form-group">
+            <label for="reg-password">Password (min 6 chars)</label>
+            <input id="reg-password" class="form-control" type="password" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">Confirm Password</label>
+            <input id="reg-confirm" class="form-control" type="password" minlength="6" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="reg-submit-btn">
+          Create Agent Account
+        </button>
+      </form>
+
+      <!-- Demo Accounts & Security Note -->
+      <div class="demo-box">
+        <div style="font-family:var(--font-heading);font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:700;color:var(--navy-900);margin-bottom:8px;">
+          Demonstration Credentials (One-Click Fill)
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="fillDemo('agent')">Fill Agent Demo</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="fillDemo('owner')">Fill Owner Demo</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="fillDemo('buyer')">Fill Buyer Demo</button>
+        </div>
+        <div style="color:var(--text-muted);font-size:0.79rem;line-height:1.5;">
+          <strong>Security Standard:</strong> Passwords are protected using unique random salts and
+          multi-round SHA-256 hashing prior to storage. Plaintext credentials are never persisted.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

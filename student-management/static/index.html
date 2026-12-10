@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Student Management System</h1>
+  </header>
+
+  <main class="container">
+    <div id="alert" class="alert hidden"></div>
+
+    <section class="card">
+      <h2>Students</h2>
+      <form id="student-form" class="form-row">
+        <input id="s-first" placeholder="First name" required />
+        <input id="s-last" placeholder="Last name" required />
+        <input id="s-email" type="email" placeholder="Email" required />
+        <input id="s-birth" type="date" />
+        <button type="submit">Add student</button>
+      </form>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Birth date</th><th></th></tr></thead>
+        <tbody id="students-body"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Courses</h2>
+      <form id="course-form" class="form-row">
+        <input id="c-code" placeholder="Code (e.g. CS101)" required />
+        <input id="c-title" placeholder="Title" required />
+        <input id="c-credits" type="number" min="1" max="10" value="3" required />
+        <button type="submit">Add course</button>
+      </form>
+      <table>
+        <thead><tr><th>ID</th><th>Code</th><th>Title</th><th>Credits</th><th></th></tr></thead>
+        <tbody id="courses-body"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Enrollments</h2>
+      <form id="enroll-form" class="form-row">
+        <select id="e-student" required></select>
+        <select id="e-course" required></select>
+        <button type="submit">Enroll</button>
+      </form>
+      <table>
+        <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Status</th><th>Grade</th><th></th></tr></thead>
+        <tbody id="enrollments-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
